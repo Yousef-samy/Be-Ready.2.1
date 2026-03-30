@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Be Ready - نظام أمان الشركة الذكي | حلول أمنية متكاملة للشركات في مصر"
+    />
+    <meta
+      name="keywords"
+      content="أمان الشركات, نظام حماية, Be Ready, مراقبة ذكية, أمن سيبراني, مصر"
+    />
+    <meta name="author" content="Be Ready Egypt" />
+    <!-- meta name="theme-color" removed for linting -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#0f172a" />
+    <meta property="og:title" content="Be Ready - نظام أمان الشركة الذكي" />
+    <meta
+      property="og:description"
+      content="حلول أمنية متكاملة للشركات - مراقبة ذكية وتنبيهات فورية وتشفير متقدم"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="apple-touch-icon" href="logo.svg" />
+    <title>Be Ready - نظام أمان الشركة الذكي</title>
+    <script src="notifications.js" defer></script>
+    <script src="language.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* === Index Page Specific Styles === */
+
+      /* Animated glow rings behind hero */
+      .hero-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(14, 165, 233, 0.08) 0%,
+          rgba(6, 182, 212, 0.04) 40%,
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -60%);
+        pointer-events: none;
+        animation: pulseHeroGlow 4s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      @keyframes pulseHeroGlow {
+        0%, 100% { opacity: 0.6; transform: translate(-50%, -60%) scale(1); }
+        50% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); }
+      }
+
+      .hero {
+        padding: 5rem 2rem 4rem;
+        text-align: center;
+        min-height: calc(100vh - 84px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+
+      /* Adjust height when sidebar is active */
+      body.layout-side .hero {
+        min-height: 100vh;
+      }
+
+      .hero-content {
+        max-width: 820px;
+        animation: bounceIn 0.8s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(14, 165, 233, 0.08);
+        border: 1px solid rgba(14, 165, 233, 0.25);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        color: var(--neon-cyan);
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        animation: slideDown 0.6s ease;
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.1);
+        position: relative;
+      }
+
+      /* Pulsing live indicator dot */
+      .hero-badge::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #22c55e;
+        border-radius: 50%;
+        animation: pulseRing 1.8s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+
+      .hero-badge i {
+        font-size: 1.1rem;
+      }
+
+      .hero h1 {
+        font-size: 3.8rem;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        background: linear-gradient(
+          135deg,
+          #38bdf8 0%,
+          #0ea5e9 35%,
+          #06b6d4 65%,
+          #22d3ee 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 30px rgba(14, 165, 233, 0.3));
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        line-height: 1.7;
+        max-width: 620px;
+        animation: fadeInUp 0.8s ease 0.3s both;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 0.8s ease 0.5s both;
+      }
+
+      .cta-buttons .btn {
+        position: relative;
+        z-index: 1;
+        min-width: 170px;
+      }
+
+      .cta-buttons .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        box-shadow:
+          0 8px 28px rgba(14, 165, 233, 0.4),
+          inset -1px -1px 3px rgba(255, 255, 255, 0.12);
+      }
+
+      .cta-buttons .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow:
+          0 16px 40px rgba(14, 165, 233, 0.5),
+          inset -1px -1px 3px rgba(255, 255, 255, 0.2);
+      }
+
+      .cta-buttons .btn-secondary:hover {
+        background: rgba(14, 165, 233, 0.15);
+        border-color: #06b6d4;
+        color: #06b6d4;
+      }
+
+      /* Trust indicators below CTA */
+      .hero-trust {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+        animation: fadeInUp 0.8s ease 0.7s both;
+        opacity: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .trust-item i {
+        color: var(--neon-cyan);
+        font-size: 0.95rem;
+      }
+
+      .trust-divider {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--border-color);
+      }
+
+      /* Features Grid */
+      .features {
+        padding: 6rem 2rem;
+        background: linear-gradient(
+          135deg,
+          rgba(17, 24, 39, 0.35) 0%,
+          rgba(15, 23, 42, 0.5) 100%
+        );
+        margin: 3rem 0;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        animation: slideUp 0.8s ease 0.2s both;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .features::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          ellipse at 20% 50%,
+          rgba(14, 165, 233, 0.04) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+
+      body.light-mode .features {
+        background: linear-gradient(
+          135deg,
+          rgba(241, 245, 249, 0.6) 0%,
+          rgba(224, 242, 254, 0.7) 100%
+        );
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--neon-cyan);
+        margin-bottom: 1rem;
+        opacity: 0.9;
+      }
+
+      .section-label::before,
+      .section-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+        opacity: 0.4;
+        width: 30px;
+      }
+
+      .features h2 {
+        font-size: 2.8rem;
+        margin-bottom: 0.75rem;
+        text-align: center;
+        animation: scaleIn 0.6s ease;
+        letter-spacing: -0.5px;
+      }
+
+      .features > p {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 3.5rem;
+        animation: fadeInUp 0.6s ease 0.1s both;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.75rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .feature-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        animation: slideUp 0.6s ease forwards;
+        opacity: 0;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 165, 233, 0.15) 0%,
+          transparent 100%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 0;
+      }
+
+      /* Top accent bar on feature cards */
+      .feature-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-cyan), transparent);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .feature-card:nth-child(1) { animation-delay: 0.1s; }
+      .feature-card:nth-child(2) { animation-delay: 0.2s; }
+      .feature-card:nth-child(3) { animation-delay: 0.3s; }
+      .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+      .feature-card:hover {
+        border-color: rgba(14, 165, 233, 0.3);
+        transform: translateY(-10px) scale(1.02);
+        box-shadow:
+          0 20px 50px rgba(14, 165, 233, 0.18),
+          0 0 0 1px rgba(14, 165, 233, 0.08);
+      }
+
+      .feature-card:hover::before {
+        opacity: 1;
+      }
+
+      .feature-card:hover::after {
+        opacity: 1;
+      }
+
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 165, 233, 0.18) 0%,
+          rgba(6, 182, 212, 0.18) 100%
+        );
+        border: 1.5px solid rgba(14, 165, 233, 0.3);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        z-index: 1;
+        animation: float 3s ease-in-out infinite;
+        box-shadow: 0 4px 20px rgba(14, 165, 233, 0.12);
+        transition: all 0.35s ease;
+      }
+
+      .feature-card:hover .feature-icon {
+        box-shadow: 0 8px 30px rgba(14, 165, 233, 0.25);
+        border-color: rgba(14, 165, 233, 0.5);
+        transform: scale(1.08);
+      }
+
+      .feature-card:nth-child(2) .feature-icon { animation-delay: 0.5s; }
+      .feature-card:nth-child(3) .feature-icon { animation-delay: 1s; }
+      .feature-card:nth-child(4) .feature-icon { animation-delay: 1.5s; }
+
+      .feature-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-light);
+        position: relative;
+        z-index: 1;
+        font-weight: 700;
+      }
+
+      .feature-card p {
+        color: var(--text-muted);
+        line-height: 1.65;
+        font-size: 0.95rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Stats Section */
+      .stats {
+        padding: 5rem 2rem;
+        background: rgba(17, 24, 39, 0.2);
+        animation: slideUp 0.8s ease 0.4s both;
+      }
+
+      body.light-mode .stats {
+        background: rgba(241, 245, 249, 0.4);
+      }
+
+      .stats h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+        animation: scaleIn 0.6s ease;
+        letter-spacing: -0.5px;
+      }
+
+      .stats > p {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 0;
+        font-size: 1rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 2.5rem 2rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        animation: fadeInUp 0.6s ease both;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* gradient top bar per stat type */
+      .stat-card:nth-child(1)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #0ea5e9, #06b6d4); }
+      .stat-card:nth-child(2)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+      .stat-card:nth-child(3)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #8b5cf6, #0ea5e9); }
+      .stat-card:nth-child(4)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #10b981, #06b6d4); }
+
+      .stat-card:nth-child(1) { animation-delay: 0.1s; }
+      .stat-card:nth-child(2) { animation-delay: 0.2s; }
+      .stat-card:nth-child(3) { animation-delay: 0.3s; }
+      .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+      .stat-card:hover {
+        border-color: rgba(14, 165, 233, 0.3);
+        box-shadow:
+          0 15px 40px var(--shadow-color),
+          0 0 0 1px rgba(14, 165, 233, 0.06);
+        transform: translateY(-6px);
+      }
+
+      .stat-number {
+        font-size: 2.8rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        animation: countUp 2s ease-out;
+        letter-spacing: -1px;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      /* Particles */
+      .particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.25;
+      }
+
+      /* Utility classes replacing inline styles */
+      .btn-icon-start {
+        margin-inline-start: 0.5rem;
+      }
+
+      .stats-subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 0;
+        font-size: 1rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero {
+          padding: 4rem 1.5rem 3rem;
+          min-height: 0;
+        }
+        .hero h1 { font-size: 2.8rem; }
+        .features { padding: 4rem 1.5rem; }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 3rem 1rem;
+          min-height: 0;
+        }
+        .hero h1 { font-size: 2.2rem; letter-spacing: -0.5px; }
+        .hero p { font-size: 1rem; }
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .cta-buttons .btn {
+          width: 100%;
+          max-width: 320px;
+        }
+        .features { padding: 3rem 1rem; margin: 1.5rem 0; }
+        .features h2 { font-size: 2rem; }
+        .features-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+        .feature-card { padding: 1.5rem; }
+        .stats { padding: 3rem 1rem; }
+        .stats h2 { font-size: 1.6rem; }
+        .stats-grid { gap: 1rem; }
+        .stat-card { padding: 1.5rem; }
+        .stat-number { font-size: 2rem; }
+        .hero-trust { gap: 1rem; margin-top: 2rem; }
+      }
+
+      @media (max-width: 480px) {
+        .hero { padding: 2rem 0.75rem; }
+        .hero h1 { font-size: 1.9rem; letter-spacing: 0; }
+        .hero p { font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .features h2 { font-size: 1.6rem; }
+        .feature-icon { width: 52px; height: 52px; font-size: 1.5rem; margin-bottom: 1rem; }
+        .feature-card h3 { font-size: 1.1rem; }
+        .feature-card p { font-size: 0.85rem; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat-number { font-size: 1.8rem; }
+        .stat-label { font-size: 0.85rem; }
+        .trust-item { font-size: 0.78rem; }
+      }
+
+      @media (max-width: 360px) {
+        .hero h1 { font-size: 1.55rem; }
+        .stats-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div class="inline-3fa792d8">
+        ⚠️ يجب تفعيل JavaScript لاستخدام هذا الموقع | JavaScript must be enabled
+        to use this site
+      </div>
+    </noscript>
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><img src="logo.svg" alt="Be Ready" /></div>
+          <span>Be Ready</span>
+        </a>
+        <nav aria-label="التنقل الرئيسي">
+          <a
+            href="index.html"
+            class="active"
+            aria-current="page"
+            data-i18n="navHome"
+            ><i class="fa-solid fa-house"></i> الرئيسية</a
+          >
+          <a href="features.html" data-i18n="navFeatures"
+            ><i class="fa-solid fa-star"></i> المميزات</a
+          >
+          <a href="dashboard.html" data-i18n="navDashboard"
+            ><i class="fa-solid fa-gauge-high"></i> لوحة التحكم</a
+          >
+          <a href="accounts.html" data-i18n="navAccounts"
+            ><i class="fa-solid fa-user-gear"></i> الحسابات</a
+          >
+          <a href="attendance.html" data-i18n="navAttendance"
+            ><i class="fa-solid fa-clipboard-check"></i> الحضور</a
+          >
+          <a href="login.html" data-i18n="navLogin"
+            ><i class="fa-solid fa-right-to-bracket"></i> الدخول</a
+          >
+        </nav>
+        <div class="controls">
+          <div class="language-selector">
+            <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">
+              العربية
+            </button>
+            <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">
+              English
+            </button>
+          </div>
+          <button
+            class="layout-toggle"
+            onclick="toggleLayout()"
+            aria-label="تغيير مكان القائمة"
+            title="تغيير مكان القائمة"
+          >
+            <i class="fa-solid fa-border-top"></i>
+          </button>
+          <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="تبديل المظهر"
+          ></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+          <!-- Animated background glow -->
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span data-i18n="heroBadge"
+                >نظام الحماية الأول والأذكى للشركات</span
+              >
+            </div>
+            <h1 data-i18n="homeTitle">أمان شركتك الذكي المتكامل</h1>
+            <p data-i18n="homeSubtitle">
+              تحكم كامل بأمان شركتك من أي مكان. مراقبة فورية، تنبيهات فعالة،
+              وتكامل سلس مع جميع أجهزتك.
+            </p>
+            <div class="cta-buttons">
+              <a href="login.html" class="btn btn-primary" data-i18n="btnStart"
+                ><i class="fa-solid fa-rocket btn-icon-start"></i>ابدأ الآن</a
+              >
+              <a
+                href="features.html"
+                class="btn btn-secondary"
+                data-i18n="btnLearnMore"
+                >تعرف على المميزات <i class="fa-solid fa-arrow-left"></i></a
+              >
+            </div>
+            <!-- Trust proof indicators -->
+            <div class="hero-trust">
+              <span class="trust-item"><i class="fa-solid fa-shield-check"></i> تشفير SSL 256-bit</span>
+              <span class="trust-divider"></span>
+              <span class="trust-item"><i class="fa-solid fa-users"></i> +50K شركة</span>
+              <span class="trust-divider"></span>
+              <span class="trust-item"><i class="fa-solid fa-clock"></i> دعم 24/7</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+          <div class="section-label">✦ خدماتنا ✦</div>
+          <h2 data-i18n="featuresTitle">المميزات الرئيسية</h2>
+          <p data-i18n="featuresSubtitle">
+            كل ما تحتاجه لحماية شركتك بأعلى مستويات الأمان
+          </p>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-video"></i></div>
+              <h3 data-i18n="feature1Title">المراقبة الفورية</h3>
+              <p data-i18n="feature1Desc">
+                راقب شركتك 24/7 مع بث فوري من جميع الكاميرات والمستشعرات.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-bell"></i></div>
+              <h3 data-i18n="feature2Title">التنبيهات الذكية</h3>
+              <p data-i18n="feature2Desc">
+                احصل على إشعارات فورية للنشاط المريب مع كشف ذكي بقوة الذكاء
+                الاصطناعي.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3 data-i18n="feature3Title">التشفير المتقدم</h3>
+              <p data-i18n="feature3Desc">
+                حماية عسكرية لبياناتك مع الحفاظ على خصوصيتك طوال الوقت.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-puzzle-piece"></i>
+              </div>
+              <h3 data-i18n="feature4Title">التكامل السلس</h3>
+              <p data-i18n="feature4Desc">
+                تحكم بالأضواء والأقفال والحرارة وأكثر من لوحة تحكم موحدة.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+          <h2 data-i18n="statsTitle">الإحصائيات والأرقام</h2>
+          <p class="stats-subtitle">أرقام تتحدث عن نفسها</p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">50K+</div>
+              <div class="stat-label" data-i18n="statUsers">مستخدم نشط</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">99.9%</div>
+              <div class="stat-label" data-i18n="statUptime">نسبة التوفر</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label" data-i18n="statSupport">دعم عملاء</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">150+</div>
+              <div class="stat-label" data-i18n="statCountries">
+                دولة مدعومة
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-links">
+          <a
+            href="https://beready.com.eg/privacy"
+            onclick="
+              showFooterModal('privacy');
+              return false;
+            "
+            data-i18n="footerPrivacy"
+            >سياسة الخصوصية</a
+          >
+          <a
+            href="https://beready.com.eg/terms"
+            onclick="
+              showFooterModal('terms');
+              return false;
+            "
+            data-i18n="footerTerms"
+            >الشروط والأحكام</a
+          >
+          <a
+            href="mailto:support@beready.com.eg"
+            onclick="
+              showFooterModal('contact');
+              return false;
+            "
+            data-i18n="footerContact"
+            >اتصل بنا</a
+          >
+        </div>
+        <p>&copy; 2026 Be Ready.</p>
+      </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <noscript>
+      <style>
+        .particle,
+        .orb-3d {
+          display: none !important;
+        }
+      </style>
+      <p class="inline-961e9fa4">يرجى تفعيل JavaScript لتجربة كاملة.</p>
+    </noscript>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        initHeaderControls();
+        createParticles("body", 20);
+      });
+    </script>
+  </body>
+</html>
